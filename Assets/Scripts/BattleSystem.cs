@@ -1,3 +1,5 @@
+using JetBrains.Annotations;
+using System;
 using System.Collections;
 using UnityEditor;
 using UnityEngine;
@@ -17,7 +19,7 @@ public class BattleSystem : MonoBehaviour
     CharSet enemyCharSet;
         
 
-    public BattleState state;
+    private BattleState state;
 
      void Start(){
 
@@ -46,7 +48,7 @@ public class BattleSystem : MonoBehaviour
         state = BattleState.PLAYERTURN;
         Debug.Log("player turn");
 
-        //if button press x then PlayerATTACK
+        //if button press x (currently projected button) then OnAttackButton()
 
     }
 
@@ -59,35 +61,14 @@ public class BattleSystem : MonoBehaviour
 
     }
 
-    public void OnFleeButton()
-    {
-        Debug.Log("You are NOT a man... lady boy");
-        EnemyTurn();
-    }
-
-    public void OnHealButton()
-    {
-        Debug.Log("before heal: " + playerCharSet.currHp);
-        playerCharSet.currHp += 5;
-        Debug.Log("after heal: " + playerCharSet.currHp);
-
-        if (playerCharSet.currHp > playerCharSet.maxHp)
-        {
-            playerCharSet.currHp = playerCharSet.maxHp;
-        }
-        Debug.Log("Final hp: " + playerCharSet.currHp);
-
-        EnemyTurn();
-    }
-
-    IEnumerator PlayerAttack()
+    public IEnumerator PlayerAttack()
     {
         //dmg enemy
         bool isDead = enemyCharSet.TakeDmg(playerCharSet.dmg);
 
         Debug.Log("Attack was successful");
 
-         yield return new WaitForSeconds(.2f);
+        yield return new WaitForSeconds(.2f);
 
         //check if enemy dead
         if (isDead)
@@ -101,6 +82,38 @@ public class BattleSystem : MonoBehaviour
             EnemyTurn();
         }
     }
+
+    public void OnFleeButton()
+    {
+        if (state != BattleState.PLAYERTURN)
+            return;
+        Debug.Log("You are NOT a man... lady boy");
+    }
+
+    IEnumerator FleeAway()
+    {
+        //playerPrefab.x = x - deltatTime(x - small amount) over y amount of time
+        yield return null;
+    }
+    
+    public void OnHealButton()
+    {
+        if (state != BattleState.PLAYERTURN)
+            return;
+        Debug.Log("before heal: " + playerCharSet.currHp);
+        playerCharSet.currHp += 5;
+        Debug.Log("after heal: " + playerCharSet.currHp);
+
+        if (playerCharSet.currHp > playerCharSet.maxHp)
+        {
+            playerCharSet.currHp = playerCharSet.maxHp;
+        }
+        Debug.Log("Final hp: " + playerCharSet.currHp);
+
+        EnemyTurn();
+    }
+
+    
 
     void EnemyTurn()
     {
