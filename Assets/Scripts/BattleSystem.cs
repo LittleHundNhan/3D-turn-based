@@ -4,7 +4,7 @@ using System.Collections;
 using UnityEditor;
 using UnityEngine;
 
-public enum BattleState { START, PLAYERTURN, ENEMYTURN, WON, LOST}
+public enum BattleState { START, PLAYERTURN, ENEMYTURN, WON, LOST, FLEE}
 
 public class BattleSystem : MonoBehaviour
 {
@@ -17,7 +17,12 @@ public class BattleSystem : MonoBehaviour
 
     CharSet playerCharSet;
     CharSet enemyCharSet;
-        
+
+    GameObject playerGO;
+    GameObject enemyGO;
+
+    public float fleeSpeed;
+    public float fleeDuration;
 
     private BattleState state;
 
@@ -30,10 +35,10 @@ public class BattleSystem : MonoBehaviour
     IEnumerator SetupBattle()
     {
         //GO stands for Game Object  (group of components make a game object)
-        GameObject playerGO = Instantiate(playerPrefab, playerBattleStation);
+        playerGO = Instantiate(playerPrefab, playerBattleStation);
         playerCharSet = playerGO.GetComponent<CharSet>();
 
-        GameObject enemyGO = Instantiate(enemyPrefab, enemyBattleStation);
+        enemyGO = Instantiate(enemyPrefab, enemyBattleStation);
         enemyCharSet = enemyGO.GetComponent<CharSet>();
 
         Debug.Log("Battle Started");
@@ -89,15 +94,28 @@ public class BattleSystem : MonoBehaviour
 
     public void OnFleeButton()
     {
-        if (state != BattleState.PLAYERTURN)
+        if (state != BattleState.PLAYERTURN || state == BattleState.FLEE)
             return;
         Debug.Log("You are NOT a man... lady boy");
+        state = BattleState.FLEE;
+        StartCoroutine(FleeAway());
     }
 
     IEnumerator FleeAway()
     {
-        //playerPrefab.x = x - deltatTime(x - small amount) over y amount of time
-        yield return null;
+        //do charge to run away
+        float timePassed = 0f;
+        while (timePassed < fleeDuration)
+        {
+            playerGO.transform.Translate(fleeSpeed * Time.deltaTime * Vector3.left);
+
+            timePassed += Time.deltaTime;
+            //update movement animation
+            //run backward
+
+            yield return null;
+        }
+        
     }
     
     public void OnHealButton()
@@ -114,7 +132,6 @@ public class BattleSystem : MonoBehaviour
         }
         Debug.Log("Final hp: " + playerCharSet.currHp);
 
-        state = BattleState.ENEMYTURN;
         EnemyTurn();
     }
 
@@ -122,7 +139,7 @@ public class BattleSystem : MonoBehaviour
 
     void EnemyTurn()
     {
-
+        state = BattleState.ENEMYTURN;
         Debug.Log("enemy turn");
 
         bool isDead = playerCharSet.TakeDmg(enemyCharSet.dmg);
