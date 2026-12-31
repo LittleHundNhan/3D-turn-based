@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 9022353401474270023}
   - component: {fileID: 3677550458341088466}
   - component: {fileID: 7350015845875033696}
-  - component: {fileID: 5836979489479966966}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -131,17 +130,3 @@ MonoBehaviour:
   maxHp: 15
   currHp: 0
   dmg: 5
---- !u!114 &5836979489479966966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5897002029881134716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41c26ace660f9fd4e8e2a43264983af0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EncounterTrigger
-  exploringCamera: {fileID: 0}
-  battleCamera: {fileID: 0}
