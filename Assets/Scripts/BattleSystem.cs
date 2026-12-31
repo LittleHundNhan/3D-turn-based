@@ -50,6 +50,8 @@ public class BattleSystem : MonoBehaviour
 
         //if button press x (currently projected button) then OnAttackButton()
 
+        //currently visible button for testing purposes.
+
     }
 
     public void OnAttackButton()
@@ -67,6 +69,8 @@ public class BattleSystem : MonoBehaviour
         bool isDead = enemyCharSet.TakeDmg(playerCharSet.dmg);
 
         Debug.Log("Attack was successful");
+
+        state = BattleState.ENEMYTURN;
 
         yield return new WaitForSeconds(.2f);
 
@@ -110,6 +114,7 @@ public class BattleSystem : MonoBehaviour
         }
         Debug.Log("Final hp: " + playerCharSet.currHp);
 
+        state = BattleState.ENEMYTURN;
         EnemyTurn();
     }
 
@@ -117,7 +122,6 @@ public class BattleSystem : MonoBehaviour
 
     void EnemyTurn()
     {
-         state = BattleState.ENEMYTURN;
 
         Debug.Log("enemy turn");
 

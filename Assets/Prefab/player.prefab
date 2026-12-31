@@ -12,9 +12,7 @@ GameObject:
   - component: {fileID: 7355980691469553827}
   - component: {fileID: 2459621182253897232}
   - component: {fileID: 166083933763487544}
-  - component: {fileID: 4230730633746012580}
   - component: {fileID: 2300001589545510449}
-  - component: {fileID: 3372835802672710222}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -109,21 +107,6 @@ MonoBehaviour:
   maxHp: 20
   currHp: 0
   dmg: 5
---- !u!114 &4230730633746012580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2307541916375008189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4995beb796572cf4f88a9bc4b0f4acf5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharSet
-  maxHp: 0
-  currHp: 0
-  dmg: 3
 --- !u!143 &2300001589545510449
 CharacterController:
   m_ObjectHideFlags: 0
@@ -149,18 +132,3 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3372835802672710222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2307541916375008189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2ca5980d46dff74e8236f8b6d7fac05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  controller: {fileID: 2300001589545510449}
-  speed: 6
-  rotateSpeed: 1
